@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="澄灣安置處的虛構檔案索引。查閱文件並完成八項覆核。">
+  <meta name="theme-color" content="#1d1815">
+  <link rel="icon" type="image/png" sizes="180x180" href="site-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="site-icon.png">
+  <title>第二份答卷｜澄灣安置處 V8</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="archive.css">
+  <script src="archive.js" defer></script>
+  <script src="leaderboard-config.js" defer></script>
+  <script src="ranking-cloud.js" defer></script>
+  <script src="ranking.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar shell">
+    <div class="brand">
+      <img class="brand-mark" src="site-icon.png" width="32" height="32" alt="">
+      <span>第二份答卷</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="utility" id="sound-toggle" type="button" aria-pressed="true">
+        <span class="sound-mark" aria-hidden="true"></span>
+        <span id="sound-state">音效開啟</span>
+      </button>
+      <button class="utility" id="exit-game" type="button" hidden>退出</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="cover archive-paper" id="cover" aria-labelledby="cover-title">
+      <header class="archive-heading">
+        <div>
+          <p class="archive-file">澄醫密字第<span data-glitch>卯‧柒伍</span>號</p>
+          <p class="archive-institution">澄灣安置處附設康復所</p>
+          <h1 id="cover-title">收治觀察索引</h1>
+        </div>
+        <div class="archive-heading-meta">
+          <strong class="archive-seal" id="archive-seal">極機密</strong>
+          <time datetime="1955-09-24"><span>民國 44 年</span> <span>09 月 24 日</span></time>
+        </div>
+      </header>
+
+      <div class="archive-intro" id="cover-intro">
+        <div class="archive-columns">
+          <div class="archive-register">
+            <div class="archive-actions">
+              <button class="button archive-primary" id="start" type="button">開始覆核<span aria-hidden="true">→</span></button>
+              <button class="button archive-utility" id="motion-toggle" type="button" aria-pressed="false">暫停異常</button>
+              <div class="archive-notice">
+                <p>全卷八項 · 虛構恐怖遊戲 · 含突發槍聲</p>
+                <p>每題限時 120 秒。逾時記缺件，累計三題即封存原筆。</p>
+                <a class="archive-history-link" href="#archive-photographs">附卷照片</a>
+                <button class="archive-history-link" type="button" data-archive-record="history" aria-haspopup="dialog">史料背景</button>
+                <a class="archive-history-link" id="ranking-link" href="#archive-ranking">玩家排行</a>
+              </div>
+            </div>
+            <dl class="archive-fields">
+              <div><dt>收容代號</dt><dd>卯十七</dd></div>
+              <div><dt>姓名</dt><dd>許<span aria-label="姓名部分遮蔽" data-no-glitch="true">██</span></dd></div>
+              <div><dt>脈搏</dt><dd>每分 <span data-glitch>62</span> 次</dd></div>
+              <div><dt>收文機關</dt><dd><span aria-label="機關名稱已遮蔽" data-no-glitch="true">████</span></dd></div>
+            </dl>
+            <section class="archive-index" aria-labelledby="archive-index-title">
+              <h2 id="archive-index-title">卷內索引</h2>
+              <ul>
+                <li>
+                  <div><strong>卯十七｜收治臨床評估</strong><span>收治原件</span></div>
+                  <button class="archive-link" id="open-dossier" type="button" data-archive-record="dossier" aria-label="查閱卯十七收治臨床評估" aria-haspopup="dialog">查閱</button>
+                </li>
+                <li>
+                  <div><strong>附圖第三頁｜第四室平面圖</strong><span data-glitch>缺頁</span></div>
+                  <button class="archive-link" type="button" data-archive-record="plan" aria-label="查閱第四室平面圖" aria-haspopup="dialog">查閱</button>
+                </li>
+                <li>
+                  <div><strong>交班補錄｜門內外紀錄</strong><span data-glitch data-drop="log">待覆核</span></div>
+                  <button class="archive-link" type="button" data-archive-record="log" aria-label="查閱交班補錄" aria-haspopup="dialog">查閱</button>
+                </li>
+              </ul>
+              <p class="archive-annotation" id="archive-annotation" role="status"></p>
+            </section>
+          </div>
+          <figure class="archive-preview">
+            <button class="archive-preview-button" type="button" data-archive-record="dossier" aria-label="放大收治臨床評估原件" aria-haspopup="dialog">
+              <img src="room-04-dossier.jpg" alt="" width="850" height="1558" fetchpriority="high">
+              <span class="archive-preview-action" aria-hidden="true">開啟原件</span>
+            </button>
+            <figcaption>原卷影本 <span data-glitch>第四室</span></figcaption>
+          </figure>
+        </div>
+
+        <section class="archive-photographs" id="archive-photographs" aria-labelledby="archive-photos-title">
+          <header class="archive-photos-header">
+            <h2 id="archive-photos-title">附卷照片</h2>
+            <p>遊戲重製影像</p>
+          </header>
+          <div class="archive-photo-grid">
+            <button class="archive-photo-card" type="button" data-archive-record="room-photo" aria-haspopup="dialog">
+              <img src="evidence-room-04.webp" alt="" width="1448" height="1086" loading="lazy" decoding="async">
+              <span class="archive-photo-caption"><span class="archive-photo-number">附照一</span><strong>第四室門外</strong></span>
+            </button>
+            <button class="archive-photo-card" type="button" data-archive-record="staff-photo" aria-haspopup="dialog">
+              <img src="evidence-roll-call.webp" alt="" width="1448" height="1086" loading="lazy" decoding="async">
+              <span class="archive-photo-caption"><span class="archive-photo-number">附照二</span><strong>交班點名</strong></span>
+            </button>
+          </div>
+        </section>
+
+        <section class="archive-ranking" id="archive-ranking" aria-labelledby="archive-ranking-title" tabindex="-1">
+          <div class="archive-ranking-header">
+            <div>
+              <h2 id="archive-ranking-title">值班員評等排行</h2>
+              <p id="ranking-scope">本機遊戲評分 · 各項滿分 100</p>
+            </div>
+            <label for="ranking-metric">排行依據
+              <select id="ranking-metric" aria-controls="ranking-table">
+                <option value="cold">冷血程度</option>
+                <option value="conditioned">被洗腦程度</option>
+                <option value="agency">自主判斷流失</option>
+              </select>
+            </label>
+          </div>
+          <p class="ranking-sync-status" id="ranking-sync-status" role="status"></p>
+          <p class="ranking-empty" id="ranking-empty">尚無登錄紀錄。完成一次覆核後即可登錄。</p>
+          <table class="ranking-table" id="ranking-table" hidden>
+            <caption class="sr-only">各項遊戲評分前五名</caption>
+            <thead>
+              <tr><th scope="col">名次</th><th scope="col">匿名姓名</th><th scope="col" id="ranking-score-title">冷血程度</th></tr>
+            </thead>
+            <tbody id="ranking-rows"></tbody>
+          </table>
+        </section>
+
+        <section class="archive-note" aria-labelledby="archive-note-title" data-archive-section>
+          <h2 id="archive-note-title">覆核欄</h2>
+          <div class="archive-note-grid">
+            <div>
+              <label class="archive-check">
+                <input id="archive-checked" type="checkbox" aria-label="確認本次已讀取測錄">
+                <span class="archive-box" aria-hidden="true"></span>測錄已查閱
+              </label>
+              <p class="archive-measure">查尺原值　5.09／<span data-glitch data-drop="measure">6.40</span> 公尺</p>
+            </div>
+            <details id="ruling">
+              <summary>展開專案批示</summary>
+              <p class="archive-handnote">原圖標作「室<span data-glitch data-drop="ruling">外</span>」之處，併入第四室。</p>
+              <p class="archive-handnote">我把「外」字描深，等下一班來核。</p>
+            </details>
+          </div>
+          <p class="archive-residue" id="archive-residue" role="status"></p>
+        </section>
+      </div>
+      <div class="archive-ending" id="cover-ending" data-ending="submitted" hidden></div>
+    </section>
+
+    <section class="workbench" id="workbench" aria-label="卷宗覆核" hidden></section>
+  </main>
+
+  <footer class="footer shell">
+    <span><span class="status-dot" aria-hidden="true"></span>離線作答</span>
+    <span>所有作答紀錄僅在本局使用</span>
+  </footer>
+  <dialog class="dossier-dialog" id="dossier-dialog" aria-labelledby="dossier-label">
+    <div class="dossier-tools">
+      <h2 id="dossier-label">04 室觀察檔案</h2>
+      <form id="archive-close-form" method="dialog">
+        <button class="utility" id="close-dossier" type="submit" autofocus>關閉檔案</button>
+      </form>
+    </div>
+
+    <article class="dossier-paper" data-archive-content="dossier" aria-labelledby="dossier-title">
+      <header class="dossier-header">
+        <p class="dossier-form">澄醫密字第卯‧柒伍號 <span>極機密／限專案存查</span></p>
+        <h3 id="dossier-title">澄灣安置處附設康復所</h3>
+        <p class="dossier-series">收治臨床評估與逐日觀察表</p>
+      </header>
+
+      <dl class="dossier-fields">
+        <div><dt>收容代號</dt><dd>卯十七</dd></div>
+        <div><dt>收容處所</dt><dd>第四室</dd></div>
+        <div><dt>姓名</dt><dd>許<span class="dossier-redaction" aria-label="姓名部分遮蔽">██</span>，女，32 歲</dd></div>
+        <div><dt>原業</dt><dd>沿海裁縫</dd></div>
+        <div><dt>收治日期</dt><dd>民國 44 年 09 月 18 日</dd></div>
+        <div><dt>評估日期</dt><dd>民國 44 年 09 月 24 日</dd></div>
+      </dl>
+
+      <section class="dossier-section" aria-labelledby="dossier-transfer">
+        <h4 id="dossier-transfer">一、移送緣由及原列類別 <span>（移送單第 ██ 號）</span></h4>
+        <p class="dossier-transfer">據移送單，許██受里人所託，於中元普渡替無人祭祀者留席，以拾得貝殼壓住紙箋，免為海風吹落。查驗員撤席，將未署名紙箋列作「隱匿名冊」。原列「思想考核未結」，移送本所留察。初評暫填「神經衰弱」。家屬查詢欄 <span class="dossier-redaction" aria-label="已遮蔽">████</span>。</p>
+        <p class="dossier-transfer"><strong>檢舉附記</strong>　檢舉人欄封遮，獎金俟結案核發。名冊欄原填「空白」，經覆筆改為「名單未交」。</p>
+      </section>
+
+      <section class="dossier-section" aria-labelledby="dossier-vitals">
+        <h4 id="dossier-vitals">二、生理及觀察測錄 <span>（第貳次覆核）</span></h4>
+        <dl class="dossier-vitals">
+          <div><dt>體溫</dt><dd>腋溫 36.4 °C。換表複測同值。</dd></div>
+          <div><dt>脈搏</dt><dd>原臥位腕脈每分 62 次。收容人離床後，於床頭牆面聽診，仍為每分 62 聲。同時於走廊測其腕脈，每分 68 次。</dd></div>
+          <div><dt>扣件鏡檢</dt><dd>貝殼內面見五道短痕，開口朝門。殼在鏡臺上倒轉，編號倒置，五道短痕的開口仍朝門。</dd></div>
+          <div><dt>查尺</dt><dd>圖載長、寬各 3.60 公尺，牆角以角尺驗為直角。室內兩對角實測分別為 5.09 與 6.40 公尺。換員重測三次同值。</dd></div>
+          <div><dt>診療附記</dt><dd>自述兩夜未眠，雙腕有瘀痕。醫囑留床觀察，覆批改為「俟下次問訊後複診」。</dd></div>
+        </dl>
+        <ul class="dossier-checks" aria-label="定向與應答檢核">
+          <li><span aria-hidden="true">[✓]</span><div><span class="sr-only">已勾選：</span>能辨姓名、日期。</div></li>
+          <li><span aria-hidden="true">[  ]</span><div><span class="sr-only">未勾選：</span>收容人自述聞人呼名。</div></li>
+          <li><span aria-hidden="true">[✓]</span><div><span class="sr-only">已勾選：</span>聞呼其名後回首。觀察員位置由「門外」改填「門內」。</div></li>
+        </ul>
+      </section>
+
+      <section class="dossier-section" aria-labelledby="dossier-records">
+        <h4 id="dossier-records">三、逐日觀察手記 <span>（原筆附卷）</span></h4>
+        <div class="dossier-records">
+          <p><strong>09/18　初察</strong>答話切題。請將貝殼送回原席。依表記「反覆詢問扣件」。候次評。</p>
+          <p><strong>09/20　教習簿附抄</strong>個人陳述改按定稿複述，交同室互評。本人欄寫「願見家屬」，歸卷時列為「與題不符」。</p>
+          <p><strong>09/21　複測</strong>我在門外，請室內人持尺。換人重測，長斜線仍為 6.40 公尺。督導囑將圖上的「室外」改為「室內」，則與移送單相符。<span class="dossier-note">[原圖第三頁缺]</span></p>
+          <p><strong>09/23　夜值</strong>收容人午後已移送。方才，門外有人敲門，請我讓開。交班簿上我站在門外。我把「外」字描深，等下一班來核。<span class="dossier-note">[字跡模糊]</span></p>
+        </div>
+      </section>
+
+      <section class="dossier-section" aria-labelledby="dossier-ruling">
+        <h4 id="dossier-ruling">四、專案批示 <span>（民國 44 年 09 月 24 日）</span></h4>
+        <div class="dossier-ruling">
+          <p><strong>記錄員：沈<span class="dossier-redaction" aria-label="姓名部分遮蔽">██</span></strong>　擬辦，呈鈞座核示。</p>
+          <ol>
+            <li>原列「神經衰弱」准予結卷。查尺差額以「記錄員方位誤認」存查。</li>
+            <li>扣件依清冊發還。移送簿已核，家屬領回欄留白。</li>
+          </ol>
+          <p class="dossier-revision"><span>原批　<del>准予出院</del></span><strong>覆批　移送解剖教學組</strong></p>
+          <p>移送回條點收「一件」。同時刻醫務簿，腕脈仍錄每分 68 次。</p>
+          <p class="dossier-warning"><strong>存查</strong>　原圖標作「室外」之部分，自本日起併入第四室。門牌毋庸更動。</p>
+        </div>
+      </section>
+
+      <footer class="dossier-signoff">
+        <p class="dossier-signature-field">
+          <span>記錄員押署</span>
+          <img class="dossier-signature" src="dossier-signature.png" alt="潦草難辨的手寫簽名">
+        </p>
+        <p>檔案室核章 <strong class="dossier-stamp">檔案已封存</strong></p>
+      </footer>
+    </article>
+    <article class="dossier-paper archive-extract" data-archive-content="plan" hidden>
+      <p class="dossier-form">附件點收回條 <span>第四室</span></p>
+      <h3>原圖第三頁缺，尺寸照錄。</h3>
+      <dl class="dossier-vitals">
+        <div><dt>圖載尺寸</dt><dd>長、寬各 3.60 公尺。四角驗為直角。</dd></div>
+        <div><dt>對角實測</dt><dd>5.09／6.40 公尺。換員三次，讀值同。</dd></div>
+      </dl>
+      <p class="dossier-warning">存查　「室外」之標記，候原圖據以覆核。</p>
+    </article>
+    <article class="dossier-paper archive-extract" data-archive-content="log" hidden>
+      <p class="dossier-form">交班補錄 <span>候核</span></p>
+      <h3>觀察員位置</h3>
+      <div class="dossier-records">
+        <p><strong>09/21　記錄員原筆</strong>我在門外，請室內人持尺。</p>
+        <p><strong>09/23　夜值補記</strong>門外有人敲門，請我讓開。交班簿上我站在門外。</p>
+        <p><strong>09/24　移送回條附抄</strong>抄回醫務簿時，「人數」已印作「件數」。本人姓名一欄，候領回人具填。</p>
+      </div>
+    </article>
+    <article class="dossier-paper archive-photo-document" data-archive-content="room-photo" hidden>
+      <p class="dossier-form">附照一 <span>遊戲重製影像</span></p>
+      <figure>
+        <img src="evidence-room-04.webp" alt="鐵欄後有一張空床。高窗照亮地板，右側門扇半開。" width="1448" height="1086" loading="lazy" decoding="async">
+        <figcaption>門外攝取。右側門扇已照錄，原圖無此門。</figcaption>
+      </figure>
+    </article>
+    <article class="dossier-paper archive-photo-document" data-archive-content="staff-photo" hidden>
+      <p class="dossier-form">附照二 <span>遊戲重製影像</span></p>
+      <figure>
+        <img src="evidence-roll-call.webp" alt="五名值班員的眼部以方塊遮蔽。前排正中央留著一張空椅。" width="1448" height="1086" loading="lazy" decoding="async">
+        <figcaption>合照實見五員。交班簿點名六筆，末筆待本人具名。</figcaption>
+      </figure>
+    </article>
+    <article class="dossier-paper archive-history" data-archive-content="history" hidden>
+      <p>《第二份答卷》的澄灣安置處、病歷與人物均為虛構。以下史料說明作品取材的制度背景。</p>
+
+      <section aria-labelledby="history-informants">
+        <h3 id="history-informants">檢舉與軍事審判</h3>
+        <p>民國 43 年修正的《戡亂時期檢肅匪諜條例》第十四條規定，破獲案件後，由國庫支付獎金給告密檢舉者及直接承辦出力者。國家發展委員會檔案管理局的史料展也說明，牽連案件可一併進入軍事審判。</p>
+        <ul>
+          <li><a href="https://www.president.gov.tw/Portals/0/Bulletins/paper/pdf/562-1.pdf" target="_blank" rel="noopener noreferrer">總統府公報第 562 號，第十四條修正</a></li>
+          <li><a href="https://art.archives.gov.tw/tw/art/1533.html" target="_blank" rel="noopener noreferrer">檔案管理局，戒嚴時期的檢肅匪諜條例</a></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="history-review">
+        <h3 id="history-review">偵訊刑求與判決呈核</h3>
+        <p>監察院調查確認部分案件曾有刑求逼供。促進轉型正義委員會也在個案決定書中指出，軍事長官曾透過呈核干預審判，要求改判死刑。遊戲以診療欄和問訊排程互相牴觸，呈現醫療決定受到拘禁程序支配的虛構情節。</p>
+        <ul>
+          <li><a href="https://www.cy.gov.tw/News_Content.aspx?n=640&amp;s=13079" target="_blank" rel="noopener noreferrer">監察院，白色恐怖刑求及不當審判調查</a></li>
+          <li><a href="https://www.ey.gov.tw/File/682D65377EB5D7F7/b68733a2-ec7b-4288-9c4b-d3eb82d9f43b?A=C" target="_blank" rel="noopener noreferrer">促進轉型正義委員會，軍事審判呈核決定書</a></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="history-remains">
+        <h3 id="history-remains">遺體認領與去向</h3>
+        <p>民國 40 年的國家檔案載有將無人認領遺體交付醫學院解剖的核示。六張犁墓區的調查也記錄受難者家屬追尋下落的經過。遊戲中的「移送解剖教學組」批示屬虛構。</p>
+        <ul>
+          <li><a href="https://aa.archives.gov.tw/CAP/CapTranscriptions/E2FB2685-8A85-428F-BFCB-0751A43E7135" target="_blank" rel="noopener noreferrer">國家檔案資訊網，民國 40 年遺體處置檔案</a></li>
+          <li><a href="https://tcmb.culture.tw/zh-tw/detail?id=112553&amp;indexCode=Culture_Place" target="_blank" rel="noopener noreferrer">國家文化記憶庫，六張犁墓區</a></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="history-training">
+        <h3 id="history-training">拘禁日常與思想教育</h3>
+        <p>國家人權博物館資料記載，綠島新生訓導處對政治犯施以監管與思想改造。館藏口述訪談中，有受難者回憶在綠島輪流參與勞動與政治課，也提到相互告密與考核所帶來的壓力。</p>
+        <ul>
+          <li><a href="https://www.nhrm.gov.tw/WebUPD/nhrm/News/13%E4%B8%AD%E9%9A%8A%E6%A1%88%E7%B0%A1%E5%A0%B1.pdf" target="_blank" rel="noopener noreferrer">國家人權博物館，綠島新生訓導處歷史脈絡</a></li>
+          <li><a href="https://memory.nhrm.gov.tw/NHRMmgt/FileUpload/OralHistory/PDF/10203932/10203932%28%E6%9E%97%E5%95%9F%E5%85%A8%E5%85%88%E7%94%9F%E8%A8%AA%E5%95%8F%E7%B4%80%E9%8C%84%29.pdf#page=5" target="_blank" rel="noopener noreferrer">國家人權記憶庫，白色恐怖受難者口述訪談</a></li>
+        </ul>
+      </section>
+    </article>
+
+  </dialog>
+
+  <template id="ranking-result-template">
+    <section class="ranking-result" aria-label="本局評等">
+      <div class="ranking-result-header">
+        <div>
+          <h3>值班員評等回條</h3>
+          <p class="ranking-result-note">康復所的虛構遊戲指標 · 滿分 100</p>
+        </div>
+        <p class="ranking-assigned">匿名姓名 <strong data-ranking-alias></strong></p>
+      </div>
+      <dl class="ranking-breakdown">
+        <div><dt>冷血程度</dt><dd data-rating="cold"></dd></div>
+        <div><dt>被洗腦程度</dt><dd data-rating="conditioned"></dd></div>
+        <div><dt>自主判斷流失</dt><dd data-rating="agency"></dd></div>
+      </dl>
+      <p class="ranking-status" role="status"></p>
+      <div class="actions">
+        <form class="ranking-form">
+          <button class="button secondary" type="submit">登錄本機排行</button>
+        </form>
+        <button class="button secondary" type="button" data-retry-ranking hidden>重試上傳</button>
+        <button class="button secondary" type="button" data-view-ranking hidden>回首頁看排行</button>
+      </div>
+    </section>
+  </template>
+
+</body>
+</html>
+
