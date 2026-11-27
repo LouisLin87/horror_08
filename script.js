@@ -2,83 +2,91 @@
 
 const questions = [
   {
-    section: "收治登錄",
-    title: "移送單姓名欄已封遮，收容代號作「卯十七」。原件另附一欄，未填收文機關。擬先如何登錄？",
+    section: "讀書會名單",
+    context: "你收到一張讀書會的簽到表。上面只有名字和到場時間，長官要你在每個人旁邊寫「可疑」。",
+    title: "你要怎麼登錄這張名單？",
     options: [
-      ["照錄收容代號", "此號昨夜已入簿。收治日期照原簿，填明日。"],
-      ["姓名欄照原件封遮", "姓名照原件封遮。背頁墨色較新，我另列存查。"],
-      ["附註「收文機關待查」", "收文欄准予留空。收文章已蓋，日期照舊。"],
-      ["比對昨夜交班簿", "昨班簿冊已交出。落款照錄，當班記錄員。"]
+      ["照指示，把所有人標成可疑", "名單已照錄。可疑欄昨夜就填好了。"],
+      ["先遮住姓名，再把表送上去", "姓名准予遮蔽。先送上去的那份，有姓名。"],
+      ["只記誰到場，理由留空", "到場已登錄。理由欄由專案代填。"],
+      ["先問到場的人那晚在讀什麼", "當晚書目已交。你要問的那人，欄內記作缺席。"]
     ]
   },
   {
-    section: "扣件鏡檢",
-    title: "貝殼倒轉後，編號隨之倒置，內面五道短痕仍朝門。擬如何填報？",
+    section: "私藏禁書",
+    context: "搜查只找到一本《潮汐筆記》。今天送來的清單把它列為禁書，昨天的清單上還沒有。",
+    title: "你會把這本書怎麼記？",
     options: [
-      ["換員重驗", "重驗已准。換值班員即可，門的位置照舊。"],
-      ["照錄兩次所見", "兩次都列一致。兩張圖的門，分在相反兩側。"],
-      ["暫列「方位誤認」", "方位誤認已准列。原圖那扇門，留在本頁背面。"],
-      ["先核門的位置", "牆角我已驗過。兩側均題室外，照錄。"]
+      ["先查它是哪天被列為禁書", "禁書清單已查出。上面的日期是明日。"],
+      ["只記在哪裡找到這本書", "地址已照錄。書目欄由本所另行填寫。"],
+      ["把藏書直接記成有意違規", "藏書已列為犯意。書封仍未拆開。"],
+      ["先查這本書原本是誰的", "物主一欄待核。書名已先登在你名下。"]
     ]
   },
   {
     section: "原件登錄",
-    title: "扣件簿只留一欄。請選一件你親自查驗過的物件，填入「原件」欄。",
+    context: "桌上是讀書會被扣下的物件。扣件簿的「原件」欄只能填一件。",
+    title: "你親手收到的是哪一件？",
     options: [
-      ["貝殼一枚，內面有五道短痕", "原件已收。這一欄，交我登錄。"],
-      ["未署名紙箋一張", "原件已收。這一欄，交我登錄。"],
-      ["缺口供碗一只", "原件已收。這一欄，交我登錄。"],
-      ["第四室平面圖第三頁", "原件已收。這一欄，交我登錄。"]
+      ["讀書會簽到表一張", "原件已收。這一欄，交我登錄。"],
+      ["夾在書裡的未署名紙條", "原件已收。這一欄，交我登錄。"],
+      ["《潮汐筆記》手抄頁一張", "原件已收。這一欄，交我登錄。"],
+      ["讀書會討論紀錄末頁", "原件已收。這一欄，交我登錄。"]
     ]
   },
   {
-    section: "覆述查對",
-    title: "隔壁正念著方才登錄的原件。交班簿的發話人欄尚空。擬如何記錄？",
+    section: "核對發言",
+    context: "隔壁有人在念上一題的原件欄。交班簿已把那段話寫成是你說的。",
+    title: "你會怎麼核對這筆發言？",
     options: [
-      ["請發話人再念一次", "這一筆，我已替你回覆。你尚未開口。"],
-      ["核對前頁原筆", "兩筆字跡相符，准予存查。你的筆尖仍乾。"],
-      ["先空置發話人一欄", "發話人欄准予留空。那枚指印，我已驗收。"],
-      ["登錄為本人覆述", "我已列作本人覆述。請本人再應一聲。"]
+      ["請隔壁的人再說一次", "這一筆，我已替你回覆。你尚未開口。"],
+      ["翻到上一頁，找我寫的紀錄", "兩筆字跡相符，准予存查。你的筆尖仍乾。"],
+      ["先把「誰說的」那欄留空", "發話人欄准予留空。那枚指印，我已驗收。"],
+      ["照簿上記成是我說的", "我已列作本人覆述。請本人再應一聲。"]
     ]
   },
   {
-    section: "第四室查尺",
-    title: "原圖載長、寬各 3.60 公尺，四角驗為直角。兩條對角線分別為 5.09 與 6.40 公尺，換員重測仍同。差額擬列何項？",
+    section: "自由思考",
+    context: "有人在讀書會筆記上寫「我想自己判斷這句話」。上頭要你把這句話記成「思想有問題」。",
+    title: "你會把這句話怎麼寫進報告？",
     options: [
-      ["鋼尺待校，兩筆均照錄", "鋼尺已校。短的一筆只在門外量得，兩筆我都收下。"],
-      ["以原圖尺寸存查", "原圖已入卷。外側欄即日起停填。"],
-      ["暫列「記錄員方位誤認」", "方位我已改正。下一欄，核記錄員的位置。"],
-      ["請室外值班員覆測", "室外回條已收。所蓋的是第四室收文章。"]
+      ["照原話抄下，先留著原文", "原句已照錄。結論欄已替他填過。"],
+      ["照指示填「思想有問題」", "思想偏差已准列。本人意見一欄，照空。"],
+      ["把常跟他一起讀書的人也列入", "同席人已一併存查。誰說過什麼，表上無此欄。"],
+      ["先問他這句話是什麼意思", "詢問已排定。回覆欄已先寫本人同意。"]
     ]
   },
   {
-    section: "抄件覆核",
-    title: "底稿與抄件各有一筆原件紀錄。兩筆皆有收文章，品名與登錄時間不同。擬如何處置？",
+    section: "兩份紀錄",
+    context: "有人把讀書會紀錄寫成「本人承認私藏禁書」。現在有兩張表，都蓋了收文章，寫的物件和登錄時間卻對不上。",
+    title: "你會怎麼查這兩筆紀錄？",
     options: [
-      ["併列兩筆，候核", "兩筆已併列。先核品名，時刻暫照原件。"],
-      ["先核收文章", "兩枚收文章相符。我已分開登錄時刻。"],
-      ["調取本人原筆", "原筆已調出。你親手填的那一筆，來得較晚。"],
-      ["暫停抄錄，重開覆核", "抄錄已復原。先到的一筆無署名。我已准收。"]
+      ["兩筆都留著，等核對清楚", "兩筆已併列。先核品名，時刻暫照原件。"],
+      ["先比對兩張表的收文章", "兩枚收文章相符。我已分開登錄時刻。"],
+      ["找出我當時親手寫的那一筆", "原筆已調出。你親手填的那一筆，來得較晚。"],
+      ["先停下抄寫，把兩筆重新核對", "抄錄已復原。先到的一筆無署名。我已准收。"]
     ]
   },
   {
-    section: "交班簿點名",
-    title: "你尚未具名，交班簿已填了一筆「到」。墨色已乾，姓名欄仍封遮。此筆應歸何人？",
+    section: "代寫自白",
+    context: "交班簿有人替你寫了「我以後不再參加讀書會」。你還沒寫過自白，姓名欄也還遮著。",
+    title: "你會怎麼處理這一筆？",
     options: [
-      ["暫列前班", "前班已離所。我已把本班的交接欄留給你。"],
-      ["照原簿列為本人", "准列本人。我已照原簿填了職稱。收容人。"],
-      ["候第二人在場覆核", "第二人已到。交班簿只留一格，我已先行登錄。"],
-      ["先核記錄位置在門內或門外", "門外二字已劃去。你這一筆，我已改列門內。"]
+      ["請上一班查清楚誰寫的", "前班已離所。讀書會一欄留給你填。"],
+      ["照簿上記在我名下", "已准列本人。從今夜起，讀書會簽到照此更正。"],
+      ["等第二人在場再一起核對", "第二人已到。他的說法，和簿上替你寫的一樣。"],
+      ["先查這筆是在門內還是門外記的", "門外二字已劃去。你這一筆，我已改列門內。"]
     ]
   },
   {
-    section: "結卷前核對",
-    title: "兩份覆核表均已送達，依例只存一件。承辦欄蓋了同一枚章。結卷前，擬採何據？",
+    section: "留哪一份答卷",
+    context: "一份寫著讀書會當晚討論過什麼，另一份把同一段話寫成「承認私藏禁書」。兩份都蓋了章，院方只准留一份。",
+    title: "你會根據什麼決定留哪一份？",
     options: [
-      ["以本人親手登錄的原件為據", "准以第三題原件為據。我等你指認品名。"],
-      ["先核對兩份登錄時間", "兩筆相差兩秒。先到的一件，我已排在上方。"],
-      ["依所規留存較早一件", "先到的一件，我已列為留存。確認欄，候你具名。"],
-      ["暫緩結卷，調閱兩份原筆", "原筆准予調閱。請親自指認，我等你填最後一欄。"]
+      ["以我親手登錄的物件為準", "准以第三題原件為據。我等你指認品名。"],
+      ["先看兩份的登錄時間", "兩筆相差兩秒。先到的一件，我已排在上方。"],
+      ["照規定留下先送到的那份", "先到的一件，我已列為留存。確認欄，候你具名。"],
+      ["先把兩份原來的答卷都調出來", "原筆准予調閱。請親自指認，我等你填最後一欄。"]
     ]
   }
 ];
@@ -90,6 +98,7 @@ const workbench = document.getElementById('workbench');
 const soundToggle = document.getElementById('sound-toggle');
 const soundState = document.getElementById('sound-state');
 const exitGame = document.getElementById('exit-game');
+const motionToggle = document.getElementById('motion-toggle');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const pageTitle = document.title;
 const answerLetters = ['A', 'B', 'C', 'D'];
@@ -187,6 +196,7 @@ function clearScene() {
   sceneTimers = [];
   clearInterval(typingTimer);
   clearInterval(questionTimer);
+  workbench.classList.remove('question-disturbed');
   stopWhisperVoice();
 }
 
@@ -259,10 +269,14 @@ function renderQuestion() {
     '<span class="question-clock-face"><strong id="question-seconds">' + secondsPerQuestion + '</strong><span>秒</span></span>',
     '</div></div></div>',
     '<progress class="progress" value="' + index + '" max="' + questions.length + '" aria-label="答題進度"></progress>',
-    '<div class="panel-body">',
+    '<div class="panel-body reading-question">',
+    '<div class="question-stain" aria-hidden="true"></div>',
     early ? '<p class="receipt warning" id="premature-receipt">已收一筆，候值班員具名</p>' : '',
     '<p class="overline">' + question.section + '</p>',
-    '<h2 id="question-title" tabindex="-1"' + (early ? ' aria-describedby="premature-receipt"' : '') + '>' + question.title + '</h2>',
+    '<div class="question-context-wrap">',
+    '<p class="question-context" id="question-context">' + question.context + '</p>',
+    '<span class="question-distortion" id="question-distortion" aria-hidden="true" hidden></span></div>',
+    '<h2 id="question-title" tabindex="-1" aria-describedby="question-context' + (early ? ' premature-receipt' : '') + '">' + question.title + '</h2>',
     '<div class="answers">' + options + '</div>',
     '<div class="response" id="response" hidden>',
     '<p class="receipt" id="response-count" role="status"></p>',
@@ -272,7 +286,32 @@ function renderQuestion() {
   ].join(''));
 
   startQuestionClock();
+  startQuestionEffects(question.context);
   if (early) playBeat(true);
+}
+
+function startQuestionEffects(context) {
+  const overlay = document.getElementById('question-distortion');
+  const characters = context.match(/[\u3400-\u9fff]/g) || [];
+  const glyphs = '▧▒⌁▩╳▮';
+  function pulse() {
+    if (!document.hidden && !reducedMotion.matches && motionToggle.getAttribute('aria-pressed') !== 'true') {
+      const offset = Math.floor(Math.random() * Math.max(1, characters.length - 9));
+      const reversed = characters.slice(offset, offset + 10).reverse();
+      overlay.textContent = reversed.join('');
+      overlay.hidden = false;
+      workbench.classList.add('question-disturbed');
+      after(170, () => {
+        overlay.textContent = reversed.map((character, index) =>
+          index % 3 === 0 ? character : glyphs[Math.floor(Math.random() * glyphs.length)]
+        ).join('');
+      });
+      after(460, () => { overlay.hidden = true; });
+      after(760, () => { workbench.classList.remove('question-disturbed'); });
+    }
+    after(3500 + Math.floor(Math.random() * 1900), pulse);
+  }
+  after(750, pulse);
 }
 
 function startQuestionClock() {
