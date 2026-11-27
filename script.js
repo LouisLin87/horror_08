@@ -14,13 +14,13 @@ const questions = [
   },
   {
     section: "私藏禁書",
-    context: "搜查只找到一本《潮汐筆記》。今天送來的清單把它列為禁書，昨天的清單上還沒有。",
-    title: "你會把這本書怎麼記？",
+    context: "搜查只找到一本《潮汐筆記》。昨天的禁書清單沒有它，今天卻有。長官指著簽到表上的周██，要你填上物主。",
+    title: "你要怎麼登記這本書？",
     options: [
       ["先查它是哪天被列為禁書", "禁書清單已查出。上面的日期是明日。"],
       ["只記在哪裡找到這本書", "地址已照錄。書目欄由本所另行填寫。"],
-      ["把藏書直接記成有意違規", "藏書已列為犯意。書封仍未拆開。"],
-      ["先查這本書原本是誰的", "物主一欄待核。書名已先登在你名下。"]
+      ["照長官的意思，說那是周██的書", "物主已照錄。你還沒指認前，那一欄就蓋了章。"],
+      ["把書偷偷放進周██的背包，再登記成證物", "證物已點收。背包裡有兩本，另一本寫著你的名字。"]
     ]
   },
   {
@@ -107,12 +107,58 @@ const restoreQuestion = 5;
 const earlyQuestion = 6;
 const secondsPerQuestion = 120;
 const missingLimit = 3;
+const rejectedLimit = 4;
+const acceptanceRates = [
+  [88, 68, 70, 54],
+  [67, 77, 91, 64],
+  [72, 66, 61, 70],
+  [66, 81, 70, 86],
+  [61, 90, 83, 58],
+  [66, 85, 61, 72],
+  [67, 87, 65, 55],
+  [79, 70, 88, 63]
+];
+const specialEndings = {
+  informant: {
+    required: 2,
+    choices: { 0: [0], 1: [2, 3], 4: [2] },
+    title: '告密者',
+    action: '簽收告密人名冊',
+    order: '留用批示',
+    copy: '你交出的姓名已轉入專冊。依留用條件，下份名單由你開列。',
+    detail: '第一欄已代填。上面是你的名字。',
+    image: 'ending-informant.jpg',
+    alt: '眼部被墨印遮蔽的值班員，在扭曲的檔案走道裡伸手靠向鏡頭。'
+  },
+  conditioned: {
+    required: 3,
+    choices: { 0: [0], 1: [2], 3: [3], 4: [1], 6: [1], 7: [2] },
+    title: '被洗腦者',
+    action: '領取思想覆核合格證',
+    order: '覆核合格',
+    copy: '結論照所方擬示填寫。自本日起，所內公文毋須本人判斷。',
+    detail: '你還沒拿起筆。簽名欄已開始寫字。',
+    image: 'ending-conditioned.jpg',
+    alt: '一隻巨手從上方垂下細線，牽著低頭的值班員。'
+  },
+  cold: {
+    required: 3,
+    choices: { 0: [0], 1: [3], 4: [2], 7: [2] },
+    title: '冷血者',
+    action: '核領處置回條',
+    order: '處置覆核',
+    copy: '處置回條共八份。值班員逐一簽收，未申請重查任何一筆。',
+    detail: '脈搏每分六十二次，與第一份送達前相同。',
+    image: 'ending-cold.jpg',
+    alt: '罩著深色兜帽的值班員站在濕冷的玻璃後，眼部有黑墨遮蔽。'
+  }
+};
 
 let session;
 let screenVersion = 0;
 let typingTimer;
 let questionTimer;
-let sceneTimers = [];
+const sceneTimers = new Set();
 let soundEnabled = true;
 let audioContext;
 let audioVolume;
@@ -193,18 +239,19 @@ document.addEventListener('visibilitychange', () => {
 function clearScene() {
   screenVersion++;
   sceneTimers.forEach(clearTimeout);
-  sceneTimers = [];
+  sceneTimers.clear();
   clearInterval(typingTimer);
   clearInterval(questionTimer);
-  workbench.classList.remove('question-disturbed');
   stopWhisperVoice();
 }
 
 function after(ms, effect) {
   const version = screenVersion;
-  sceneTimers.push(setTimeout(() => {
+  const timer = setTimeout(() => {
+    sceneTimers.delete(timer);
     if (version === screenVersion) effect();
-  }, ms));
+  }, ms);
+  sceneTimers.add(timer);
 }
 
 function showScreen(stage, markup) {
@@ -218,6 +265,7 @@ function showScreen(stage, markup) {
   workbench.innerHTML = markup;
   workbench.querySelector('h2')?.focus({ preventScroll: true });
   workbench.scrollIntoView({ block: 'start' });
+  if (workbench.querySelector('[data-ink-target]')) startTextEffects();
 }
 
 function showCover() {
@@ -246,6 +294,16 @@ function missingCount() {
   return session.answers.filter((answer) => answer.choice === null).length;
 }
 
+function eligibleForEnding(ending) {
+  return session.answers.filter((answer, index) =>
+    answer.accepted && ending.choices[index]?.includes(answer.choice)
+  ).length >= ending.required;
+}
+
+function receiptText(answer) {
+  return answer.accepted ? '採信，准予存查。' : '未採信，列入駁回。';
+}
+
 function renderQuestion() {
   const index = session.index;
   const question = questions[index];
@@ -255,7 +313,8 @@ function renderQuestion() {
   const options = question.options.map(([label], choice) =>
     '<button class="answer" type="button" data-choice="' + choice + '">' +
       '<span class="answer-key" aria-hidden="true">' + answerLetters[choice] + '</span>' +
-      '<span>' + label + '</span><span class="answer-box" aria-hidden="true"></span>' +
+      '<span>' + label + '<small class="answer-chance">採信率 ' + acceptanceRates[index][choice] + '%</small></span>' +
+      '<span class="answer-box" aria-hidden="true"></span>' +
     '</button>'
   ).join('');
 
@@ -269,14 +328,11 @@ function renderQuestion() {
     '<span class="question-clock-face"><strong id="question-seconds">' + secondsPerQuestion + '</strong><span>秒</span></span>',
     '</div></div></div>',
     '<progress class="progress" value="' + index + '" max="' + questions.length + '" aria-label="答題進度"></progress>',
-    '<div class="panel-body reading-question">',
-    '<div class="question-stain" aria-hidden="true"></div>',
-    early ? '<p class="receipt warning" id="premature-receipt">已收一筆，候值班員具名</p>' : '',
-    '<p class="overline">' + question.section + '</p>',
-    '<div class="question-context-wrap">',
-    '<p class="question-context" id="question-context">' + question.context + '</p>',
-    '<span class="question-distortion" id="question-distortion" aria-hidden="true" hidden></span></div>',
-    '<h2 id="question-title" tabindex="-1" aria-describedby="question-context' + (early ? ' premature-receipt' : '') + '">' + question.title + '</h2>',
+    '<div class="panel-body">',
+    early ? '<p class="receipt warning" id="premature-receipt" data-ink-target>已收一筆，候值班員具名</p>' : '',
+    '<p class="overline" data-ink-target>' + question.section + '</p>',
+    '<p class="question-context" id="question-context" data-ink-target>' + question.context + '</p>',
+    '<h2 id="question-title" tabindex="-1" data-ink-target aria-describedby="question-context' + (early ? ' premature-receipt' : '') + '">' + question.title + '</h2>',
     '<div class="answers">' + options + '</div>',
     '<div class="response" id="response" hidden>',
     '<p class="receipt" id="response-count" role="status"></p>',
@@ -286,28 +342,63 @@ function renderQuestion() {
   ].join(''));
 
   startQuestionClock();
-  startQuestionEffects(question.context);
   if (early) playBeat(true);
 }
 
-function startQuestionEffects(context) {
-  const overlay = document.getElementById('question-distortion');
-  const characters = context.match(/[\u3400-\u9fff]/g) || [];
+function startTextEffects() {
+  const targets = [...workbench.querySelectorAll('[data-ink-target]')];
   const glyphs = '▧▒⌁▩╳▮';
+  let previousTarget;
+
+  function overprint(target) {
+    const node = target.firstChild;
+    if (node?.nodeType !== Node.TEXT_NODE) return;
+    const fragments = [...node.data.matchAll(/[\u3400-\u9fff]{2,4}/g)];
+    if (!fragments.length) return;
+    const match = fragments[Math.floor(Math.random() * fragments.length)];
+    const original = match[0];
+    const reversed = [...original].reverse();
+    const range = document.createRange();
+    range.setStart(node, match.index);
+    range.setEnd(node, match.index + original.length);
+    const stamp = document.createElement('span');
+    range.surroundContents(stamp);
+    const letters = [...original].map((character, index) => {
+      const letter = document.createElement('span');
+      letter.className = 'text-ink';
+      letter.textContent = character;
+      const print = document.createElement('span');
+      print.className = 'text-ink-print';
+      print.setAttribute('aria-hidden', 'true');
+      print.dataset.glyph = reversed[index];
+      letter.append(print);
+      return letter;
+    });
+    stamp.replaceChildren(...letters);
+    after(170, () => {
+      for (const letter of letters) {
+        letter.lastChild.dataset.glyph = glyphs[Math.floor(Math.random() * glyphs.length)];
+      }
+    });
+    after(680, () => {
+      stamp.replaceWith(document.createTextNode(original));
+      target.normalize();
+    });
+  }
+
   function pulse() {
     if (!document.hidden && !reducedMotion.matches && motionToggle.getAttribute('aria-pressed') !== 'true') {
-      const offset = Math.floor(Math.random() * Math.max(1, characters.length - 9));
-      const reversed = characters.slice(offset, offset + 10).reverse();
-      overlay.textContent = reversed.join('');
-      overlay.hidden = false;
-      workbench.classList.add('question-disturbed');
-      after(170, () => {
-        overlay.textContent = reversed.map((character, index) =>
-          index % 3 === 0 ? character : glyphs[Math.floor(Math.random() * glyphs.length)]
-        ).join('');
+      const visible = targets.filter((target) => {
+        const rect = target.getBoundingClientRect();
+        return rect.bottom > 0 && rect.top < window.innerHeight;
       });
-      after(460, () => { overlay.hidden = true; });
-      after(760, () => { workbench.classList.remove('question-disturbed'); });
+      const alternatives = visible.filter((target) => target !== previousTarget);
+      const candidates = alternatives.length ? alternatives : visible;
+      const target = candidates[Math.floor(Math.random() * candidates.length)];
+      if (target) {
+        overprint(target);
+        previousTarget = target;
+      }
     }
     after(3500 + Math.floor(Math.random() * 1900), pulse);
   }
@@ -387,7 +478,8 @@ function answerQuestion(choice) {
   unlockAudio();
 
   const option = questions[index].options[choice];
-  session.answers.push({ choice, time: Date.now() });
+  const answer = { choice, time: Date.now(), accepted: Math.random() * 100 < acceptanceRates[index][choice] };
+  session.answers.push(answer);
   if (index === restoreQuestion) {
     if (choice === 3) showFault();
     else showRecovery();
@@ -397,12 +489,14 @@ function answerQuestion(choice) {
   lockResponses(choice);
   const count = document.getElementById('response-count');
   const duplicated = index === clueQuestion;
-  count.textContent = duplicated ? '收訖二筆' : '收訖一筆';
+  const verdict = receiptText(answer);
+  count.textContent = (duplicated ? '收訖二筆。' : '收訖一筆。') + verdict;
+  count.classList.toggle('warning', duplicated || !answer.accepted);
   if (duplicated) {
     count.classList.add('warning');
     after(1650, () => {
-      count.textContent = '收訖一筆';
-      count.classList.remove('warning');
+      count.textContent = '收訖一筆。' + verdict;
+      count.classList.toggle('warning', !answer.accepted);
     });
   }
   if (index < 2 || index === 4) playBeat();
@@ -455,7 +549,8 @@ function showFault() {
 
 function showRecovery() {
   const entry = clue();
-  const choice = session.answers[restoreQuestion].choice;
+  const answer = session.answers[restoreQuestion];
+  const { choice } = answer;
   const remark = choice === null
     ? '本欄逾時未作答。缺件累計 ' + missingCount() + ' 題，兩筆底稿照列。'
     : questions[restoreQuestion].options[choice][1];
@@ -464,12 +559,13 @@ function showRecovery() {
     '<div class="panel-header"><span class="status-label">抄件已復原</span><span class="panel-count">06 / 08</span></div>',
     '<div class="panel-body" id="recovery">',
     '<h2 tabindex="-1">原件欄有兩筆紀錄</h2>',
-    '<p class="body-copy">' + remark + '</p>',
+    '<p class="body-copy" data-ink-target>' + remark + '</p>',
     '<dl class="recovered-entries">',
     '<div class="recovered-entry"><dt>值班原筆</dt><dd>' + entry.original + '</dd><dd class="timestamp">' + entry.originalTime + '</dd></div>',
     '<div class="recovered-entry warning"><dt>未署名</dt><dd>' + entry.duplicate + '</dd><dd class="timestamp">' + entry.duplicateTime + '</dd></div>',
     '</dl>',
-    '<p class="receipt warning">未署名的一筆早了 2 秒。</p>',
+    '<p class="receipt warning" data-ink-target>未署名的一筆早了 2 秒。</p>',
+    choice === null ? '' : '<p class="receipt' + (answer.accepted ? '' : ' warning') + '">' + receiptText(answer) + '</p>',
     '<button class="button secondary" id="advance" type="button">繼續覆核</button></div>'
   ].join(''));
   if (choice !== null) playWhisperVoice('q6-' + answerLetters[choice].toLowerCase());
@@ -483,17 +579,24 @@ function advance() {
 
 function showReview() {
   const missing = missingCount();
-  const sealed = missing >= missingLimit;
+  const rejected = session.answers.filter((answer) => answer.accepted === false).length;
+  const sealed = missing >= missingLimit || rejected >= rejectedLimit;
+  const offers = sealed ? '' : Object.entries(specialEndings)
+    .filter(([, ending]) => eligibleForEnding(ending))
+    .map(([key, ending]) => '<button class="button secondary" type="button" data-special-ending="' + key + '">' + ending.action + '</button>')
+    .join('');
   document.title = '答卷待確認｜第二份答卷';
   showScreen('review', [
     '<div class="panel-header"><span class="status-label">覆核完成</span><span class="panel-count">08 / 08</span></div>',
     '<div class="panel-body" id="review"><p class="overline">結卷確認</p>',
     '<h2 tabindex="-1">兩份答卷候核</h2>',
     missing ? '<p class="receipt warning">本局逾時未作答 ' + missing + ' 題。</p>' : '',
-    sealed ? '<p class="body-copy">依所規，缺件達三題，原筆調閱已封存。A 卷逕予留存。</p>'
+    rejected ? '<p class="receipt warning">未採信 ' + rejected + ' 題。</p>' : '',
+    sealed ? '<p class="body-copy">依所規，' + (missing >= missingLimit ? '缺件達三題' : '駁回達四題') + '，原筆調閱已封存。A 卷逕予留存。</p>'
       : '<p class="body-copy">依所規先收 A 卷。若要撤回另一份，請先核對本局原筆。</p>',
     '<div class="actions">',
     sealed ? '' : '<button class="button primary" id="open-record" type="button">調閱原筆</button>',
+    offers,
     '<button class="button ' + (sealed ? 'primary' : 'secondary') + '" id="accept-default" type="button">照所規結卷</button></div></div>'
   ].join(''));
 }
@@ -578,6 +681,24 @@ function showWithdrawal() {
   playBeat(true);
 }
 
+function showSpecialEnding(key) {
+  const ending = specialEndings[key];
+  document.title = ending.title + '｜第二份答卷';
+  showScreen('ending', [
+    '<div class="panel-header"><span class="status-label">' + ending.order + '</span></div>',
+    '<div class="panel-body" data-ending="' + key + '">',
+    '<h2 tabindex="-1">' + ending.title + '</h2>',
+    '<div class="body-copy"><p data-ink-target>' + ending.copy + '</p>',
+    '<p class="ending-detail" data-ink-target>' + ending.detail + '</p></div>',
+    '<figure class="archive-ending-document"><img src="' + ending.image + '" alt="' + ending.alt + '" width="1536" height="1024" decoding="async">',
+    '<figcaption>' + ending.order + ' <span>結局插圖</span></figcaption></figure>',
+    '<div data-ranking-result></div>',
+    '<button class="button secondary" id="replay" type="button">回到封面</button></div>'
+  ].join(''));
+  archiveRanking.showResult(workbench.querySelector('[data-ranking-result]'), session.answers, key, showCover);
+  playBeat(true);
+}
+
 document.getElementById('start').addEventListener('click', start);
 exitGame.addEventListener('click', showCover);
 
@@ -589,6 +710,8 @@ workbench.addEventListener('click', (event) => {
     answerQuestion(Number(button.dataset.choice));
   } else if (button.matches('.record-candidate')) {
     identifySheet(button.dataset.yourSheet);
+  } else if (button.dataset.specialEnding) {
+    showSpecialEnding(button.dataset.specialEnding);
   } else {
     switch (button.id) {
       case 'advance': advance(); break;

@@ -274,49 +274,29 @@ figcaption { min-height: 2.65rem; padding-inline: .2rem; }
 
 .panel-body > .overline { margin-bottom: .55rem; }
 .question-context { margin-bottom: .65rem; line-height: 1.65; }
-.reading-question { position: relative; isolation: isolate; }
-.question-context-wrap { position: relative; }
+.text-ink { position: relative; }
 
-.question-distortion {
+.text-ink-print {
   position: absolute;
-  inset-inline-end: 0;
-  inset-block-end: -.5rem;
-  max-width: 100%;
-  overflow: hidden;
-  padding: .08rem .35rem;
-  border-block: 1px solid #772c2b75;
-  background: #f4e2c6;
-  color: #722b29;
-  box-shadow: .16rem .12rem #692b2540;
-  font-size: .875rem;
-  letter-spacing: .12em;
-  line-height: 1.2;
-  white-space: nowrap;
-  pointer-events: none;
-}
-
-.question-stain {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  opacity: 0;
+  inset: -.05em -.09em -.13em;
+  display: grid;
+  place-items: center;
+  color: #581625;
   background:
-    radial-gradient(ellipse at 100% 46%, #661a23 0 20%, #8f29364f 39%, transparent 65%) right top 1.2rem / 4.8rem 6.3rem,
-    radial-gradient(ellipse at 100% 10%, #78262cc0 0 14%, transparent 64%) right top 5rem / 1.5rem 5.1rem,
-    radial-gradient(ellipse at center, #822531d1 0 27%, transparent 68%) right 2.5rem top 3rem / .55rem .38rem,
-    radial-gradient(ellipse at center, #822531a1 0 30%, transparent 72%) right 3.8rem top 4.5rem / .42rem .55rem,
-    radial-gradient(ellipse at 0 55%, #6a1b27dc 0 17%, #90313c50 38%, transparent 66%) left bottom 1rem / 4rem 5.2rem,
-    radial-gradient(ellipse at center, #802332ad 0 27%, transparent 70%) left 1.35rem bottom 5.6rem / .48rem .32rem;
-  background-repeat: no-repeat;
+    radial-gradient(ellipse at 91% 80%, #681a29b5 0 11%, transparent 30%),
+    radial-gradient(ellipse at 16% 22%, #893040c2 0 9%, transparent 28%),
+    radial-gradient(ellipse at 55% 53%, #c98679 25%, #b66262d9 58%, #9c3f4d25 86%, transparent 92%);
+  line-height: 1;
   pointer-events: none;
+  user-select: none;
+  animation: text-ink-pulse 680ms ease-out both;
 }
 
-.question-disturbed .question-stain { animation: question-stain-pulse 750ms ease-out; }
+.text-ink-print::before { content: attr(data-glyph); }
 
-@keyframes question-stain-pulse {
-  0% { opacity: 0; }
-  28% { opacity: .82; }
-  62% { opacity: .55; }
+@keyframes text-ink-pulse {
+  0% { opacity: .55; transform: rotate(-3deg); }
+  24%, 70% { opacity: 1; }
   100% { opacity: 0; }
 }
 .panel-body h2:focus { outline: none; }
@@ -347,6 +327,13 @@ figcaption { min-height: 2.65rem; padding-inline: .2rem; }
   border-inline-end: 1px solid var(--line);
   color: var(--accent);
   font: .875rem var(--mono);
+}
+
+.answer-chance {
+  display: block;
+  margin-top: .15rem;
+  color: var(--muted);
+  font: .775rem/1.25 var(--mono);
 }
 
 .answer-box {
@@ -640,7 +627,7 @@ body:has(.dossier-dialog[open]) { overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .question-stain, .question-distortion { display: none; }
+  .text-ink-print { display: none; }
   *, *::before, *::after { transition: none !important; }
 }
 

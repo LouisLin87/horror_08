@@ -11,7 +11,7 @@ const archiveRanking = (() => {
   // in question 3 is evidence for the ending and does not affect the rating.
   const pointsByQuestion = [
     [[1, 3, 2], [0, 2, 1], [1, 1, 1], [0, 0, 0]],
-    [[0, 1, 1], [0, 0, 0], [3, 4, 3], [1, 0, 0]],
+    [[0, 1, 1], [0, 0, 0], [2, 4, 3], [3, 1, 0]],
     null,
     [[1, 0, 1], [0, 0, 0], [1, 2, 2], [2, 3, 4]],
     [[0, 0, 0], [3, 4, 4], [4, 3, 3], [1, 1, 1]],
