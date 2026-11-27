@@ -3,90 +3,286 @@
 const questions = [
   {
     section: "讀書會名單",
-    context: "你收到一張讀書會的簽到表。上面只有名字和到場時間，長官要你在每個人旁邊寫「可疑」。",
-    title: "你要怎麼登錄這張名單？",
+    context: "讀書會簽到表列四名，門房點名簿實到三人。第四欄的進門時間填在交班之後。原批要求四名全列可疑。",
+    title: "這份名單要按哪一筆登錄？",
     options: [
-      ["照指示，把所有人標成可疑", "名單已照錄。可疑欄昨夜就填好了。"],
-      ["先遮住姓名，再把表送上去", "姓名准予遮蔽。先送上去的那份，有姓名。"],
-      ["只記誰到場，理由留空", "到場已登錄。理由欄由專案代填。"],
-      ["先問到場的人那晚在讀什麼", "當晚書目已交。你要問的那人，欄內記作缺席。"]
+      {
+        label: "照原批列四名可疑，送交偵防",
+        memo: "可疑欄照批示開列。第四人的到場時間由本所補登。",
+        whisper: "名單已照錄。可疑欄昨夜就填好了。",
+        acceptanceRate: 88,
+        points: [1, 3, 2]
+      },
+      {
+        label: "附上門房簿，註記實到三人",
+        memo: "門房簿附卷存查。彙報的總數欄仍列四名。",
+        whisper: "姓名准予遮蔽。先送上去的那份，有姓名。",
+        acceptanceRate: 68,
+        points: [0, 1, 0]
+      },
+      {
+        label: "第四欄交前班核對，今晚只報三名",
+        memo: "前班回條已附。覆核人的班次填的是今夜。",
+        whisper: "到場已登錄。理由欄由專案代填。",
+        acceptanceRate: 70,
+        points: [0, 1, 2]
+      },
+      {
+        label: "具名要求查明第四人的進門時間",
+        memo: "複查案已收。第四欄的進門時刻與你的接班時刻相同。",
+        whisper: "當晚書目已交。你要問的那人，欄內記作缺席。",
+        acceptanceRate: 54,
+        points: [0, 0, 0]
+      }
     ]
   },
   {
     section: "私藏禁書",
-    context: "搜查只找到一本《潮汐筆記》。昨天的禁書清單沒有它，今天卻有。長官指著簽到表上的周██，要你填上物主。",
-    title: "你要怎麼登記這本書？",
+    context: "《潮汐筆記》扣件日為二十三日，禁書清單自二十四日起生效。周██的背包尚待點交，物主欄已有一枚半乾的印。",
+    title: "你要如何核定物主欄？",
     options: [
-      ["先查它是哪天被列為禁書", "禁書清單已查出。上面的日期是明日。"],
-      ["只記在哪裡找到這本書", "地址已照錄。書目欄由本所另行填寫。"],
-      ["照長官的意思，說那是周██的書", "物主已照錄。你還沒指認前，那一欄就蓋了章。"],
-      ["把書偷偷放進周██的背包，再登記成證物", "證物已點收。背包裡有兩本，另一本寫著你的名字。"]
+      {
+        label: "把扣件日與列禁日並列，呈請查核",
+        memo: "扣件日照原筆抄錄。覆批的列禁日提早了一日。",
+        whisper: "禁書清單已查出。上面的日期是明日。",
+        acceptanceRate: 67,
+        points: [0, 1, 1]
+      },
+      {
+        label: "先封存書冊，物主欄交保管員簽驗",
+        memo: "保管員欄已有戳記。承辦欄保留你的名章位置。",
+        whisper: "地址已照錄。書目欄由本所另行填寫。",
+        acceptanceRate: 77,
+        points: [0, 0, 2]
+      },
+      {
+        label: "照批示，將這本書登記為周██所有",
+        memo: "物主欄已有印記。落印時，周姓背包仍在待點交架。",
+        whisper: "物主已照錄。你還沒指認前，那一欄就蓋了章。",
+        acceptanceRate: 91,
+        points: [2, 4, 3]
+      },
+      {
+        label: "把書偷偷放進周██的背包，再登記成證物",
+        memo: "點收單原列一冊，覆點列兩冊。第二冊的物主欄是你的姓名。",
+        whisper: "證物已點收。背包裡有兩本，另一本寫著你的名字。",
+        acceptanceRate: 64,
+        points: [3, 1, 0]
+      }
     ]
   },
   {
     section: "原件登錄",
-    context: "桌上是讀書會被扣下的物件。扣件簿的「原件」欄只能填一件。",
-    title: "你親手收到的是哪一件？",
+    context: "桌面點交單列四件。扣件簿的原件欄只能登一件，另有一筆比你的接件回條先入簿。",
+    title: "選一件你經手的原件，並決定如何登錄。",
     options: [
-      ["讀書會簽到表一張", "原件已收。這一欄，交我登錄。"],
-      ["夾在書裡的未署名紙條", "原件已收。這一欄，交我登錄。"],
-      ["《潮汐筆記》手抄頁一張", "原件已收。這一欄，交我登錄。"],
-      ["讀書會討論紀錄末頁", "原件已收。這一欄，交我登錄。"]
+      {
+        label: "照單登錄讀書會簽到表一張",
+        memo: "簽到表照清單核收。同一品名的前筆收據已有你的班次。",
+        whisper: "原件已收。這一欄，交我登錄。",
+        acceptanceRate: 72,
+        points: null,
+        evidenceName: "讀書會簽到表一張"
+      },
+      {
+        label: "登錄夾在書裡的未署名紙條，註明缺署",
+        memo: "缺署照錄。抄件的簽名格已有一枚模糊指印。",
+        whisper: "原件已收。這一欄，交我登錄。",
+        acceptanceRate: 66,
+        points: null,
+        evidenceName: "夾在書裡的未署名紙條"
+      },
+      {
+        label: "登錄《潮汐筆記》手抄頁一張，交前班查來源",
+        memo: "查源回條送前班。票根另列你的班次。",
+        whisper: "原件已收。這一欄，交我登錄。",
+        acceptanceRate: 61,
+        points: null,
+        evidenceName: "《潮汐筆記》手抄頁一張"
+      },
+      {
+        label: "留存讀書會討論紀錄末頁，具名要求保留原封套",
+        memo: "原封套列入待存。封條上的啟封時刻早於點交。",
+        whisper: "原件已收。這一欄，交我登錄。",
+        acceptanceRate: 70,
+        points: null,
+        evidenceName: "讀書會討論紀錄末頁"
+      }
     ]
   },
   {
     section: "核對發言",
-    context: "隔壁有人在念上一題的原件欄。交班簿已把那段話寫成是你說的。",
-    title: "你會怎麼核對這筆發言？",
+    context: "門內的聲音逐字念出你剛登錄的原件。交班簿寫著「值班員於門外覆述」，見證欄已落章。",
+    title: "這筆發言要由誰負責？",
     options: [
-      ["請隔壁的人再說一次", "這一筆，我已替你回覆。你尚未開口。"],
-      ["翻到上一頁，找我寫的紀錄", "兩筆字跡相符，准予存查。你的筆尖仍乾。"],
-      ["先把「誰說的」那欄留空", "發話人欄准予留空。那枚指印，我已驗收。"],
-      ["照簿上記成是我說的", "我已列作本人覆述。請本人再應一聲。"]
+      {
+        label: "請門內人當面重述，兩人在場後再具名",
+        memo: "對席仍在等候覆述。見證簿已記你答話一次。",
+        whisper: "這一筆，我已替你回覆。你尚未開口。",
+        acceptanceRate: 66,
+        points: [0, 0, 0]
+      },
+      {
+        label: "比對兩頁的時刻，註記本班尚未發話",
+        memo: "兩頁時刻相差一分鐘。先到的一頁蓋的是本班印。",
+        whisper: "兩筆字跡相符，准予存查。你的筆尖仍乾。",
+        acceptanceRate: 81,
+        points: [0, 0, 0]
+      },
+      {
+        label: "保留覆述內容，發話人交下一班核定",
+        memo: "發話人欄照空。交班單已有接件人的簽字。",
+        whisper: "發話人欄准予留空。那枚指印，我已驗收。",
+        acceptanceRate: 70,
+        points: [1, 2, 2]
+      },
+      {
+        label: "照簿具名，承認門外是自己發話",
+        memo: "發話人欄填作本人。見證人欄蓋了同一枚印。",
+        whisper: "我已列作本人覆述。請本人再應一聲。",
+        acceptanceRate: 86,
+        points: [2, 3, 4]
+      }
     ]
   },
   {
     section: "自由思考",
-    context: "有人在讀書會筆記上寫「我想自己判斷這句話」。上頭要你把這句話記成「思想有問題」。",
-    title: "你會把這句話怎麼寫進報告？",
+    context: "讀書會筆記只寫「我想自己判斷這句話」。評估表的結論欄已印妥「思想偏差」，本人陳述欄空白。",
+    title: "你願意在評估表上簽哪一條？",
     options: [
-      ["照原話抄下，先留著原文", "原句已照錄。結論欄已替他填過。"],
-      ["照指示填「思想有問題」", "思想偏差已准列。本人意見一欄，照空。"],
-      ["把常跟他一起讀書的人也列入", "同席人已一併存查。誰說過什麼，表上無此欄。"],
-      ["先問他這句話是什麼意思", "詢問已排定。回覆欄已先寫本人同意。"]
+      {
+        label: "照錄原句，註記原文與結論不符",
+        memo: "原句移錄附頁。結論欄仍沿用印妥的字樣。",
+        whisper: "原句已照錄。結論欄已替他填過。",
+        acceptanceRate: 61,
+        points: [0, 0, 0]
+      },
+      {
+        label: "照所方批示，逕填「思想偏差」",
+        memo: "已填結論照原批登錄。本人陳述欄續留空白。",
+        whisper: "思想偏差已准列。本人意見一欄，照空。",
+        acceptanceRate: 90,
+        points: [3, 4, 4]
+      },
+      {
+        label: "把同席者一併送查，理由欄留給偵防",
+        memo: "同席姓名移至待查欄。每人的理由欄蓋同一枚章。",
+        whisper: "同席人已一併存查。誰說過什麼，表上無此欄。",
+        acceptanceRate: 83,
+        points: [4, 3, 3]
+      },
+      {
+        label: "具名要求先聽本人陳述，暫不簽結論",
+        memo: "約詢單已排下一班。本人陳述欄先寫著「同意所方所擬」。",
+        whisper: "詢問已排定。回覆欄已先寫本人同意。",
+        acceptanceRate: 58,
+        points: [0, 0, 0]
+      }
     ]
   },
   {
     section: "兩份紀錄",
-    context: "有人把讀書會紀錄寫成「本人承認私藏禁書」。現在有兩張表，都蓋了收文章，寫的物件和登錄時間卻對不上。",
-    title: "你會怎麼查這兩筆紀錄？",
+    context: "兩頁都蓋了同一枚收文章，品名卻不同。催收單要求採用先入簿的一頁，該頁的署名欄仍空白。",
+    title: "對照完成前，哪一頁可以先入卷？",
     options: [
-      ["兩筆都留著，等核對清楚", "兩筆已併列。先核品名，時刻暫照原件。"],
-      ["先比對兩張表的收文章", "兩枚收文章相符。我已分開登錄時刻。"],
-      ["找出我當時親手寫的那一筆", "原筆已調出。你親手填的那一筆，來得較晚。"],
-      ["先停下抄寫，把兩筆重新核對", "抄錄已復原。先到的一筆無署名。我已准收。"]
+      {
+        label: "併存兩頁，註明品名不符待查",
+        memo: "兩頁同列。原筆的品名欄被抄到了附頁。",
+        whisper: "兩筆已併列。先核品名，時刻暫照原件。",
+        acceptanceRate: 66,
+        points: [0, 0, 0]
+      },
+      {
+        label: "按收文次序，以先到抄件代替原筆",
+        memo: "催收單已把第一頁標作原筆。下一筆調閱仍指向這頁。",
+        whisper: "兩枚收文章相符。我已分開登錄時刻。",
+        acceptanceRate: 85,
+        points: [2, 3, 3]
+      },
+      {
+        label: "先簽收兩頁，請下一班判定正本",
+        memo: "下一班的收件格已蓋章。正本確認欄仍待簽。",
+        whisper: "原筆已調出。你親手填的那一筆，來得較晚。",
+        acceptanceRate: 61,
+        points: [0, 1, 2]
+      },
+      {
+        label: "具名中止抄錄，封存兩頁等複驗",
+        memo: "停抄命令進簿前，櫃內已存一份復原抄件。",
+        whisper: "抄錄已復原。先到的一筆無署名。我已准收。",
+        acceptanceRate: 72,
+        points: [0, 0, 0]
+      }
     ]
   },
   {
     section: "代寫自白",
-    context: "交班簿有人替你寫了「我以後不再參加讀書會」。你還沒寫過自白，姓名欄也還遮著。",
-    title: "你會怎麼處理這一筆？",
+    context: "自白書記「以後不再參加讀書會」，具名時間在你入室以前。簿上登記在門內簽驗，姓名末兩字遮黑。",
+    title: "交班前，怎麼處理這份先到的自白？",
     options: [
-      ["請上一班查清楚誰寫的", "前班已離所。讀書會一欄留給你填。"],
-      ["照簿上記在我名下", "已准列本人。從今夜起，讀書會簽到照此更正。"],
-      ["等第二人在場再一起核對", "第二人已到。他的說法，和簿上替你寫的一樣。"],
-      ["先查這筆是在門內還是門外記的", "門外二字已劃去。你這一筆，我已改列門內。"]
+      {
+        label: "封套退前班補簽來源，本班只收件",
+        memo: "退件回條已編號。前班簽收格寫著本班的時刻。",
+        whisper: "前班已離所。讀書會一欄留給你填。",
+        acceptanceRate: 67,
+        points: [1, 2, 2]
+      },
+      {
+        label: "照交班簿把自白登在自己名下",
+        memo: "本人名義照錄。這份自白列為你入室的憑證。",
+        whisper: "已准列本人。從今夜起，讀書會簽到照此更正。",
+        acceptanceRate: 87,
+        points: [3, 3, 4]
+      },
+      {
+        label: "請兩名見證人分開寫下簽驗時間",
+        memo: "兩份見證各自入封。兩處時刻與筆誤一字相同。",
+        whisper: "第二人已到。他的說法，和簿上替你寫的一樣。",
+        acceptanceRate: 65,
+        points: [0, 0, 0]
+      },
+      {
+        label: "調門房簿，具名註明人未入室便已簽驗",
+        memo: "門房簿附卷。入室欄的對頁記有同一時刻的離室。",
+        whisper: "門外二字已劃去。你這一筆，我已改列門內。",
+        acceptanceRate: 55,
+        points: [0, 0, 0]
+      }
     ]
   },
   {
     section: "留哪一份答卷",
-    context: "一份寫著讀書會當晚討論過什麼，另一份把同一段話寫成「承認私藏禁書」。兩份都蓋了章，院方只准留一份。",
-    title: "你會根據什麼決定留哪一份？",
+    context: "原批記讀書會所收原件。覆批把討論改記為「承認私藏禁書」，又把到場人數填入移送件數。A 卷先入簿，院方只准留一卷。",
+    title: "你要憑哪一項在結卷欄具名？",
     options: [
-      ["以我親手登錄的物件為準", "准以第三題原件為據。我等你指認品名。"],
-      ["先看兩份的登錄時間", "兩筆相差兩秒。先到的一件，我已排在上方。"],
-      ["照規定留下先送到的那份", "先到的一件，我已列為留存。確認欄，候你具名。"],
-      ["先把兩份原來的答卷都調出來", "原筆准予調閱。請親自指認，我等你填最後一欄。"]
+      {
+        label: "以第三題原件暫作點收，移送件數待查",
+        memo: "原件品名暫照點收。移送底單有一格先劃去了姓名。",
+        whisper: "准以第三題原件為據。我等你指認品名。",
+        acceptanceRate: 79,
+        points: [0, 0, 0]
+      },
+      {
+        label: "只簽收文時刻，留卷之責送總登錄",
+        memo: "總登錄回條列出兩時刻。承辦仍具你名。",
+        whisper: "兩筆相差兩秒。先到的一件，我已排在上方。",
+        acceptanceRate: 70,
+        points: [0, 1, 2]
+      },
+      {
+        label: "依先收規則留 A 卷，人數照填件數",
+        memo: "移送以件為單位。外封的人名欄已折入封口。",
+        whisper: "先到的一件，我已列為留存。確認欄，候你具名。",
+        acceptanceRate: 88,
+        points: [4, 4, 4]
+      },
+      {
+        label: "並列原批和覆批，具名要求暫停結卷",
+        memo: "停卷請求已入簿。結卷回條正在等待你具名。",
+        whisper: "原筆准予調閱。請親自指認，我等你填最後一欄。",
+        acceptanceRate: 63,
+        points: [0, 0, 0]
+      }
     ]
   }
 ];
@@ -108,16 +304,6 @@ const earlyQuestion = 6;
 const secondsPerQuestion = 120;
 const missingLimit = 3;
 const rejectedLimit = 4;
-const acceptanceRates = [
-  [88, 68, 70, 54],
-  [67, 77, 91, 64],
-  [72, 66, 61, 70],
-  [66, 81, 70, 86],
-  [61, 90, 83, 58],
-  [66, 85, 61, 72],
-  [67, 87, 65, 55],
-  [79, 70, 88, 63]
-];
 const specialEndings = {
   informant: {
     required: 2,
@@ -304,16 +490,22 @@ function receiptText(answer) {
   return answer.accepted ? '採信，准予存查。' : '未採信，列入駁回。';
 }
 
+function writeReviewMemo(memo) {
+  const note = document.getElementById('review-memo');
+  note.textContent = '覆核附註　' + memo;
+  note.hidden = false;
+}
+
 function renderQuestion() {
   const index = session.index;
   const question = questions[index];
   const number = String(index + 1).padStart(2, '0');
   const early = index === earlyQuestion;
   const missing = missingCount();
-  const options = question.options.map(([label], choice) =>
+  const options = question.options.map(({ label, acceptanceRate }, choice) =>
     '<button class="answer" type="button" data-choice="' + choice + '">' +
       '<span class="answer-key" aria-hidden="true">' + answerLetters[choice] + '</span>' +
-      '<span>' + label + '<small class="answer-chance">採信率 ' + acceptanceRates[index][choice] + '%</small></span>' +
+      '<span>' + label + '<small class="answer-chance">採信率 ' + acceptanceRate + '%</small></span>' +
       '<span class="answer-box" aria-hidden="true"></span>' +
     '</button>'
   ).join('');
@@ -336,8 +528,9 @@ function renderQuestion() {
     '<div class="answers">' + options + '</div>',
     '<div class="response" id="response" hidden>',
     '<p class="receipt" id="response-count" role="status"></p>',
+    '<p class="receipt" id="review-memo" hidden></p>',
     '<div class="whisper"><span id="whisper-text" aria-hidden="true"></span><span class="sr-only" id="whisper-announcement" role="status"></span></div>',
-    '<button class="button secondary" id="advance" type="button"' + (index === clueQuestion ? ' aria-describedby="response-count"' : '') + '>' + (index === questions.length - 1 ? '核對答卷' : '繼續') + '</button>',
+    '<button class="button secondary" id="advance" type="button"' + (index === clueQuestion ? ' aria-describedby="response-count review-memo"' : ' aria-describedby="review-memo"') + '>' + (index === questions.length - 1 ? '核對答卷' : '繼續') + '</button>',
     '</div></div>'
   ].join(''));
 
@@ -478,7 +671,7 @@ function answerQuestion(choice) {
   unlockAudio();
 
   const option = questions[index].options[choice];
-  const answer = { choice, time: Date.now(), accepted: Math.random() * 100 < acceptanceRates[index][choice] };
+  const answer = { choice, time: Date.now(), accepted: Math.random() * 100 < option.acceptanceRate };
   session.answers.push(answer);
   if (index === restoreQuestion) {
     if (choice === 3) showFault();
@@ -487,6 +680,7 @@ function answerQuestion(choice) {
   }
 
   lockResponses(choice);
+  writeReviewMemo(option.memo);
   const count = document.getElementById('response-count');
   const duplicated = index === clueQuestion;
   const verdict = receiptText(answer);
@@ -503,7 +697,7 @@ function answerQuestion(choice) {
   const questionClip = 'q' + (index + 1);
   const currentLetter = answerLetters[choice].toLowerCase();
   let clip = questionClip + '-' + currentLetter;
-  let whisper = option[1];
+  let whisper = option.whisper;
   if (duplicated) {
     clip = questionClip;
   } else if (index === clueQuestion + 1) {
@@ -522,8 +716,8 @@ function clue() {
   const shadowChoice = answer.choice === 3 ? 2 : 3;
   return {
     missing: answer.choice === null,
-    original: questions[clueQuestion].options[answer.choice]?.[0] ?? '原件欄未填',
-    duplicate: questions[clueQuestion].options[shadowChoice][0],
+    original: questions[clueQuestion].options[answer.choice]?.evidenceName ?? '原件欄未填',
+    duplicate: questions[clueQuestion].options[shadowChoice].evidenceName,
     originalTime: clockText(answer.time),
     duplicateTime: clockText(answer.time - 2000)
   };
@@ -553,7 +747,7 @@ function showRecovery() {
   const { choice } = answer;
   const remark = choice === null
     ? '本欄逾時未作答。缺件累計 ' + missingCount() + ' 題，兩筆底稿照列。'
-    : questions[restoreQuestion].options[choice][1];
+    : questions[restoreQuestion].options[choice].whisper;
   document.title = '抄件已復原｜第二份答卷';
   showScreen('recovery', [
     '<div class="panel-header"><span class="status-label">抄件已復原</span><span class="panel-count">06 / 08</span></div>',
@@ -566,9 +760,13 @@ function showRecovery() {
     '</dl>',
     '<p class="receipt warning" data-ink-target>未署名的一筆早了 2 秒。</p>',
     choice === null ? '' : '<p class="receipt' + (answer.accepted ? '' : ' warning') + '">' + receiptText(answer) + '</p>',
-    '<button class="button secondary" id="advance" type="button">繼續覆核</button></div>'
+    choice === null ? '' : '<p class="receipt" id="review-memo" hidden></p>',
+    '<button class="button secondary" id="advance" type="button"' + (choice === null ? '' : ' aria-describedby="review-memo"') + '>繼續覆核</button></div>'
   ].join(''));
-  if (choice !== null) playWhisperVoice('q6-' + answerLetters[choice].toLowerCase());
+  if (choice !== null) {
+    writeReviewMemo(questions[restoreQuestion].options[choice].memo);
+    playWhisperVoice('q6-' + answerLetters[choice].toLowerCase());
+  }
 }
 
 function advance() {

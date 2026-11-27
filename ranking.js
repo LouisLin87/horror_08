@@ -7,18 +7,6 @@ const archiveRanking = (() => {
     { key: 'conditioned', label: '被洗腦程度' },
     { key: 'agency', label: '自主判斷流失' }
   ];
-  // Per-choice points follow the question order in script.js. The original item
-  // in question 3 is evidence for the ending and does not affect the rating.
-  const pointsByQuestion = [
-    [[1, 3, 2], [0, 2, 1], [1, 1, 1], [0, 0, 0]],
-    [[0, 1, 1], [0, 0, 0], [2, 4, 3], [3, 1, 0]],
-    null,
-    [[1, 0, 1], [0, 0, 0], [1, 2, 2], [2, 3, 4]],
-    [[0, 0, 0], [3, 4, 4], [4, 3, 3], [1, 1, 1]],
-    [[0, 0, 0], [2, 3, 3], [0, 0, 0], [1, 1, 0]],
-    [[1, 2, 1], [3, 3, 4], [0, 0, 0], [0, 1, 0]],
-    [[0, 0, 0], [1, 0, 0], [4, 4, 4], [0, 0, 0]]
-  ];
   const archivePoints = [4, 4, 4];
   const storagePrefix = 'qing-v8-ranking:';
   const outboxPrefix = 'qing-v8-outbox:';
@@ -47,11 +35,13 @@ const archiveRanking = (() => {
     return Object.fromEntries(metrics.map(({ key }, index) => {
       let total = ending === 'submitted' ? archivePoints[index] : 0;
       let possible = archivePoints[index];
-      for (const [question, choices] of pointsByQuestion.entries()) {
-        if (!choices) continue;
-        possible += Math.max(...choices.map((points) => points[index]));
-        const choice = answers[question].choice;
-        if (choice !== null) total += choices[choice][index];
+      // script.js has defined questions by the time an ending renders the rating.
+      for (const [questionIndex, question] of questions.entries()) {
+        const scoredChoices = question.options.filter((option) => option.points !== null);
+        if (!scoredChoices.length) continue;
+        possible += Math.max(...scoredChoices.map((option) => option.points[index]));
+        const choice = answers[questionIndex].choice;
+        total += question.options[choice]?.points?.[index] ?? 0;
       }
       return [key, Math.round(total / possible * 100)];
     }));
